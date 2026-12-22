@@ -119,7 +119,7 @@ private object SampleData {
             lastSyncedMillis = now,
             snapshots = listOf(
                 PlatformSnapshot(
-                    Platform.CODEFORCES, "demo_user", "${points.last().rating} rating", "Specialist",
+                    Platform.CODEFORCES, "demo_user", "${points.last().rating} rating", "Expert",
                     listOf(Metric("Max", points.maxOf { it.rating }.toString()), Metric("Solved", "318"), Metric("Contests", "18")),
                     now,
                 ),

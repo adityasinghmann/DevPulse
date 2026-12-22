@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -154,7 +155,10 @@ private fun ErrorBanner(errors: List<String>, onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.labelSmall,
                 )
             }
-            TextButton(onClick = onDismiss) { Text("Dismiss") }
+            TextButton(
+                onClick = onDismiss,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onErrorContainer),
+            ) { Text("Dismiss") }
         }
     }
 }
