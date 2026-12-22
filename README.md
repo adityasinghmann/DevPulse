@@ -6,6 +6,19 @@ a Codeforces rating curve, a home-screen widget and an evening reminder before y
 
 Built with Kotlin, Jetpack Compose and Material 3. No login: it reads public profiles only.
 
+| Dashboard | Light theme | Offline | Handles | First launch |
+| --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/dashboardDark.png" width="180"> | <img src="docs/screenshots/dashboardLight.png" width="180"> | <img src="docs/screenshots/offlineError.png" width="180"> | <img src="docs/screenshots/settings.png" width="180"> | <img src="docs/screenshots/emptyState.png" width="180"> |
+
+<details><summary>Full dashboard (scrolled)</summary>
+
+<img src="docs/screenshots/dashboardFull.png" width="320">
+
+</details>
+
+Screenshots are rendered from the real Compose screens by Paparazzi screenshot tests with sample data
+(`ScreenshotTest.kt`), and CI re-renders them on every UI change.
+
 | Feature | How it's built |
 | --- | --- |
 | Combined streak + 20-week heatmap | Room aggregates per-platform daily counts with `SUM ... GROUP BY`; heatmap is a single `Canvas` draw pass |
@@ -79,6 +92,7 @@ debug APK as a build artifact.
 - `StreakCalculatorTest`: streak rules (alive until midnight, gaps, longest run, merging platforms)
 - `MappersTest`: API parsing, UTC vs local days, de-duplicated solved counts, fork filtering
 - `DashboardViewModelTest`: empty state, sync on open, per-platform errors, re-sync on handle change, reminder rule
+- `ScreenshotTest`: Paparazzi renders each screen on the JVM; `./gradlew recordPaparazziDebug` updates the images
 
 ## Tech
 
@@ -88,5 +102,5 @@ WorkManager · Glance · Retrofit · OkHttp · kotlinx.serialization · Coroutin
 ## Roadmap
 
 - Paging for full Codeforces history and a per-problem tag breakdown
-- Compose UI tests and screenshot tests
+- Compose UI interaction tests
 - Optional GitHub token for the full contribution calendar via GraphQL

@@ -1,0 +1,52 @@
+name: Screenshots
+
+# Re-renders the README screenshots from the real Compose screens whenever the UI changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/main/**"
+      - "app/src/test/**/ScreenshotTest.kt"
+      - ".github/workflows/screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Record screenshots
+        run: ./gradlew recordPaparazziDebug --tests "*ScreenshotTest*" --stacktrace
+
+      - name: Copy to docs/screenshots
+        run: |
+          mkdir -p docs/screenshots
+          for f in app/src/test/snapshots/images/*.png; do
+            name=$(basename "$f" .png)
+            cp "$f" "docs/screenshots/${name##*Test_}.png"
+          done
+          ls -la docs/screenshots
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged"
+          else
+            git commit -m "Update README screenshots"
+            git push
+          fi
