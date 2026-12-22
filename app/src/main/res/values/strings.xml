@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">DevPulse</string>
+    <string name="widget_label">DevPulse streak</string>
+    <string name="widget_description">Your coding streak across GitHub, LeetCode and Codeforces</string>
+    <string name="channel_streak_name">Streak reminders</string>
+    <string name="channel_streak_description">Evening nudge when your streak is about to break</string>
+</resources>
